@@ -1,89 +1,70 @@
-const navToggle = document.querySelector(".nav-toggle");
-const siteNav = document.querySelector(".site-nav");
-const navLinks = [...document.querySelectorAll(".site-nav a")];
-const revealItems = document.querySelectorAll(".reveal");
-const observedSections = document.querySelectorAll("main section[id]");
-const navigationEntry = performance.getEntriesByType("navigation")[0];
+const navToggle = document.querySelector('.nav-toggle');
+const siteNav = document.querySelector('.site-nav');
+const navLinks = [...document.querySelectorAll('.site-nav a')];
+const header = document.querySelector('.site-header');
 
-const shouldKeepScrollPosition = () => {
-  if (window.location.hash) return true;
-  if (navigationEntry?.type === "back_forward") return true;
-  return false;
+const closeMenu = () => {
+  siteNav?.classList.remove('is-open');
+  navToggle?.setAttribute('aria-expanded', 'false');
+  navToggle?.setAttribute('aria-label', 'Відкрити меню');
 };
 
-const resetScrollToTop = () => {
-  if (shouldKeepScrollPosition()) return;
-
-  const root = document.documentElement;
-  const previousScrollBehavior = root.style.scrollBehavior;
-
-  root.style.scrollBehavior = "auto";
-  window.scrollTo(0, 0);
-
-  requestAnimationFrame(() => {
-    window.scrollTo(0, 0);
-
-    setTimeout(() => {
-      window.scrollTo(0, 0);
-      root.style.scrollBehavior = previousScrollBehavior;
-    }, 80);
-  });
-};
-
-if ("scrollRestoration" in history) {
-  history.scrollRestoration = shouldKeepScrollPosition() ? "auto" : "manual";
-}
-
-window.addEventListener("DOMContentLoaded", resetScrollToTop);
-window.addEventListener("load", resetScrollToTop);
-window.addEventListener("pageshow", (event) => {
-  if (event.persisted) return;
-  resetScrollToTop();
+navToggle?.addEventListener('click', () => {
+  const open = siteNav.classList.toggle('is-open');
+  navToggle.setAttribute('aria-expanded', String(open));
+  navToggle.setAttribute('aria-label', open ? 'Закрити меню' : 'Відкрити меню');
+});
+navLinks.forEach(link => link.addEventListener('click', closeMenu));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeMenu();
+});
+document.addEventListener('click', event => {
+  if (!header?.contains(event.target)) closeMenu();
 });
 
-if (navToggle && siteNav) {
-  navToggle.addEventListener("click", () => {
-    const isOpen = siteNav.classList.toggle("is-open");
-    navToggle.setAttribute("aria-expanded", String(isOpen));
-  });
+const sections = navLinks.map(link => {
+  const href = link.getAttribute('href');
+  return href?.startsWith('#') ? document.getElementById(href.slice(1)) : null;
+}).filter(Boolean);
 
-  navLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-      siteNav.classList.remove("is-open");
-      navToggle.setAttribute("aria-expanded", "false");
-    });
+let scheduled = false;
+function updateNavigation() {
+  scheduled = false;
+  const marker = (header?.getBoundingClientRect().height || 80) + 100;
+  let active = null;
+  sections.forEach(section => {
+    if (section.getBoundingClientRect().top <= marker) active = section;
+  });
+  navLinks.forEach(link => {
+    const selected = !!active && link.getAttribute('href') === '#' + active.id;
+    link.classList.toggle('is-active', selected);
+    if (selected) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
   });
 }
+function scheduleNavigation() {
+  if (scheduled) return;
+  scheduled = true;
+  requestAnimationFrame(updateNavigation);
+}
+window.addEventListener('scroll', scheduleNavigation, { passive: true });
+window.addEventListener('resize', scheduleNavigation);
+window.addEventListener('load', scheduleNavigation);
+document.addEventListener('content:loaded', scheduleNavigation);
+updateNavigation();
 
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.2 }
-);
-
-revealItems.forEach((item) => revealObserver.observe(item));
-
-const sectionObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
       if (!entry.isIntersecting) return;
-      const activeId = entry.target.getAttribute("id");
-      navLinks.forEach((link) => {
-        const isActive = link.getAttribute("href") === `#${activeId}`;
-        link.classList.toggle("is-active", isActive);
-      });
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
     });
-  },
-  {
-    rootMargin: "-35% 0px -45% 0px",
-    threshold: 0
-  }
-);
-
-observedSections.forEach((section) => sectionObserver.observe(section));
+  }, { threshold: 0, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.reveal').forEach(element => {
+    if (element.getBoundingClientRect().top > innerHeight) {
+      element.classList.add('will-reveal');
+      observer.observe(element);
+    }
+  });
+}

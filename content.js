@@ -53,6 +53,7 @@
 
       setLinkValue(element, element.dataset.contentLink, String(value));
     });
+    document.dispatchEvent(new Event('content:loaded'));
   };
 
   fetch(`./content/${page}.json`, { cache: "no-store" })

@@ -15,7 +15,7 @@
     rel="stylesheet"
   >
   <link rel="icon" type="image/svg+xml" href="./assets/favicon-yu.svg">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=20260914">
 </head>
 <body data-content-page="site">
   <div class="page-shell">
@@ -55,7 +55,7 @@
             </a>
           </div>
 
-          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <button class="nav-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="site-nav">
             <span></span>
             <span></span>
           </button>
@@ -74,21 +74,15 @@
 
     <main>
       <section class="hero section">
-        <div class="hero-stage reveal">
-          <div class="hero-ribbons" aria-hidden="true">
-            <span class="hero-ribbon hero-ribbon-one"></span>
-            <span class="hero-ribbon hero-ribbon-two"></span>
-          </div>
-          <img class="hero-background" src="./assets/hero-collage.png" alt="Команда та учасники Покоління Ю">
-
+        <div class="hero-stage">
           <div class="hero-overlay container">
             <div class="hero-copy">
               <p class="eyebrow" data-content="hero.eyebrow">Громадська організація</p>
-              <div class="hero-title-stack">
-                <span class="hero-title-band hero-title-band-light" data-content="hero.titlePrimary">Покоління</span>
-                <span class="hero-title-band hero-title-band-dark" data-content="hero.titleAccent">Ю</span>
-                <span class="hero-title-band hero-title-band-accent" data-content="hero.titleSecondary">молодь, що змінює країну</span>
-              </div>
+              <h1 class="hero-title-stack">
+                <span class="hero-title-band hero-title-band-light" data-content="hero.titlePrimary">Молодь</span>
+                <span class="hero-title-band hero-title-band-dark" data-content="hero.titleAccent">має голос.</span>
+              </h1>
+              <p class="hero-tagline" data-content="hero.titleSecondary">І силу змінювати країну.</p>
               <p class="hero-lead hero-lead-overlay" data-content="hero.lead">
                 Ми навчаємо молодь взаємодіяти з владою, реалізовувати власні ініціативи та
                 впливати на розвиток громад через адвокацію, участь і співпрацю.
@@ -100,29 +94,41 @@
               </div>
             </div>
 
-            <dl class="hero-stats hero-stats-overlay">
-              <div>
-                <dt>750+</dt>
-                <dd>учасників заходів</dd>
+            <figure class="hero-visual">
+              <div class="hero-photo-wrap">
+                <img class="hero-background" src="./assets/hero-collage.png" alt="Спільнота Покоління Ю на зустрічі в Києві" fetchpriority="high">
+                <svg class="hero-scribble" viewBox="0 0 500 160" fill="none" aria-hidden="true"><path d="M-20 125C80 135 105 12 220 36S422 177 465 86 288-7 342 62s137 52 180 37" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
               </div>
-              <div>
-                <dt>10</dt>
-                <dd>впроваджених кампаній</dd>
-              </div>
-              <div>
-                <dt>20</dt>
-                <dd>громад-учасниць</dd>
-              </div>
-            </dl>
+              <span class="hero-stamp" aria-hidden="true">ТВІЙ ГОЛОС<span>↗</span>МАЄ ЗНАЧЕННЯ</span>
+              <figcaption><span class="status-dot"></span> Навчаємося. Об'єднуємося. Діємо. <span>Покоління Ю / Україна</span></figcaption>
+            </figure>
           </div>
         </div>
+        <div class="container">
+          <dl class="hero-stats hero-stats-mobile reveal">
+            <div>
+              <dt>750+</dt>
+              <dd>учасників заходів</dd>
+            </div>
+            <div>
+              <dt>10</dt>
+              <dd>впроваджених кампаній</dd>
+            </div>
+            <div>
+              <dt>20</dt>
+              <dd>громад-учасниць</dd>
+            </div>
+          </dl>
+        </div>
       </section>
+
+      <div class="manifesto-strip" aria-label="Наш підхід"><span>Знання</span><span aria-hidden="true">↗</span><span>Спільнота</span><span aria-hidden="true">↗</span><span>Дія</span><span aria-hidden="true">✳</span><span>Зміни</span></div>
 
       <section class="section" id="about">
         <div class="container split-section">
           <div class="section-copy reveal">
             <p class="eyebrow" data-content="about.eyebrow">Про організацію</p>
-            <h2 class="section-title" data-content="about.title">Покоління Ю посилює молодіжний голос у політиках, громадах і державних рішеннях.</h2>
+            <h2 class="section-title" data-content="about.title">Великі зміни починаються з нас.</h2>
             <p data-content="about.paragraphs.0">
               Ми працюємо на перетині політичної освіти, адвокації та молодіжних політик.
               Допомагаємо молодим людям, інститутам громадянського суспільства та органам влади
@@ -152,7 +158,7 @@
               <article class="org-card">
                 <span class="org-label">Команда</span>
                 <h3>Ядро організації поєднує експертизу в адвокації, громадянській освіті, фасилітації та policy design.</h3>
-                <p>Структура команди може бути винесена окремо з іменами, ролями та короткими біо.</p>
+                <p>Об'єднуємо досвід, щоб підтримувати молодіжні команди на шляху від ідеї до дії.</p>
               </article>
             </div>
           </div>
@@ -176,32 +182,32 @@
       <section class="section section-tint" id="organization">
         <div class="container">
           <div class="section-heading reveal">
-            <p class="eyebrow">Інституційна рамка</p>
-            <h2 class="section-title">На сайті має бути не лише обкладинка організації, а й чітка інституційна довіра.</h2>
+            <p class="eyebrow">Як ми працюємо</p>
+            <h2 class="section-title">Довіра. Відкритість. Партнерство.</h2>
           </div>
 
           <div class="governance-grid">
             <article class="governance-card reveal">
               <span class="card-badge">Політики</span>
-              <h3>Кодекси, політики безпеки, етики, роботи з даними та процедури реагування.</h3>
-              <p>Це окремий блок для документів, які підвищують довіру до організації та її процесів.</p>
+              <h3>Спільні правила</h3>
+              <p>З питань етики, безпеки та політик організації звертайтеся до команди через блок зворотного зв'язку.</p>
             </article>
             <article class="governance-card reveal">
               <span class="card-badge">Донори</span>
-              <h3>Показуємо, хто підтримує діяльність організації і які напрями розвиваються у партнерстві.</h3>
-              <p>Тут можуть бути короткі описи підтриманих програм, а не лише логотипи.</p>
+              <h3>Підтримка, що діє</h3>
+              <p>Співпрацюємо з партнерами та донорами, щоб розширювати можливості молоді в громадах.</p>
             </article>
             <article class="governance-card reveal">
               <span class="card-badge">Команда</span>
-              <h3>Окремий модуль для представлення ролей, компетенцій і зон відповідальності команди.</h3>
-              <p>Навіть без великих біографій це вже допомагає показати зрілу й живу організацію.</p>
+              <h3>Люди за змінами</h3>
+              <p>Адвокація, освіта й робота з громадами. Поєднуємо ці компетенції у спільних проєктах.</p>
             </article>
           </div>
 
           <div class="partners-panel reveal">
             <div class="service-panel-head">
               <p class="eyebrow">Партнери та донори</p>
-              <h3>Партнерські інституції, з якими організація реалізовувала програми та адвокаційні ініціативи.</h3>
+              <h3>Разом можемо більше.</h3>
             </div>
 
             <div class="partners-grid reveal">
@@ -219,7 +225,7 @@
         <div class="container">
           <div class="section-heading reveal">
             <p class="eyebrow" data-content="services.eyebrow">Послуги організації</p>
-            <h2 class="section-title" data-content="services.title">Три ключові напрями співпраці для молодіжних ІГС, громад і публічних інституцій.</h2>
+            <h2 class="section-title" data-content="services.title">Ваші ідеї. Наша підтримка.</h2>
           </div>
 
           <div class="service-offer-grid">
@@ -248,7 +254,7 @@
           <div class="service-panel reveal">
             <div class="service-panel-head">
               <p class="eyebrow">Формати співпраці</p>
-              <h3>Окрім повних програм, можна звертатися і за точковими форматами роботи.</h3>
+              <h3>Знайдемо ваш формат.</h3>
             </div>
 
             <div class="service-grid">
@@ -276,11 +282,12 @@
         <div class="container">
           <div class="section-heading reveal">
             <p class="eyebrow">Портфоліо та досвід</p>
-            <h2 class="section-title">Кейси, результати та відгуки краще працюють як окремий сильний блок довіри.</h2>
+            <h2 class="section-title">Від ідеї до реальних змін.</h2>
           </div>
 
           <div class="portfolio-grid">
             <article class="portfolio-card reveal">
+              <img class="case-photo" src="./assets/about-photo.png" alt="Спільна робота учасників" loading="lazy">
               <span class="card-badge">Кейс</span>
               <h3>Школа адвокації</h3>
               <p>Програма для молоді в громадах, яка поєднує навчання, менторство і запуск локальних кампаній.</p>
@@ -292,6 +299,7 @@
             </article>
 
             <article class="portfolio-card reveal">
+              <img class="case-photo" src="./assets/community-1.jpg" alt="Учасниця освітньої зустрічі" loading="lazy">
               <span class="card-badge">Кейс</span>
               <h3>Школа законотворця</h3>
               <p>Формат для майбутніх державотворців, який знайомить із законодавчим процесом і політичною участю.</p>
@@ -303,6 +311,7 @@
             </article>
 
             <article class="portfolio-card reveal">
+              <img class="case-photo" src="./assets/community-2.jpg" alt="Участь у дискусії спільноти" loading="lazy">
               <span class="card-badge">Кейс</span>
               <h3>U-Agent</h3>
               <p>Програма для внутрішнього посилення спільноти та підготовки тренерів, координаторів і локальних лідерів.</p>
@@ -326,9 +335,10 @@
               <p>Локальна кампанія допомогла повернути пряме залізничне сполучення з Києвом як практичний policy-result.</p>
             </article>
             <article class="testimonial-card reveal">
-              <span class="feed-label">Відгук</span>
-              <strong>Учасницький досвід</strong>
-              <p>Блок для коротких відгуків можна окремо поповнювати з програм, курсів і кейсів співпраці.</p>
+              <span class="feed-label">Спільнота</span>
+              <strong>Ваша історія</strong>
+              <p>Брали участь у наших програмах? Поділіться досвідом і розкажіть, що вдалося змінити.</p>
+              <a class="text-link" href="#feedback">Поділитися досвідом ↗</a>
             </article>
           </div>
         </div>
@@ -338,20 +348,21 @@
         <div class="container">
           <div class="section-heading reveal">
             <p class="eyebrow" data-content="coursesPreview.eyebrow">Освітні курси</p>
-            <h2 class="section-title" data-content="coursesPreview.title">Окрема сторінка курсів дозволяє зручно винести відео, модулі та майбутнє тестування.</h2>
+            <h2 class="section-title" data-content="coursesPreview.title">Розуміти більше. Впливати сильніше.</h2>
           </div>
 
           <div class="courses-preview">
             <article class="course-teaser-card reveal">
               <span class="card-badge">Доступ до курсів</span>
-              <h3>Курси можна розміщувати на YouTube або на окремій сторінці з модулями.</h3>
-              <p>Зараз найкраще рішення для поточного сайту: винести курси на окрему сторінку з картками, відео-плейлистами та короткими описами.</p>
+              <h3>Знання, які стають діями.</h3>
+              <p>Політична освіта, адвокація та молодіжні політики. Оберіть напрям і зверніться до команди щодо доступу до навчання.</p>
               <a class="button button-primary" href="./courses.html">Перейти до курсів</a>
             </article>
             <article class="course-teaser-card reveal">
-              <span class="card-badge">Сертифікати</span>
-              <h3>Тестування і генерація сертифікатів потребують окремої логіки.</h3>
-              <p>На першому етапі можна дати доступ до курсів і форм тестування, а генерацію сертифікату підключити другим кроком через Google Forms, Typeform або LMS.</p>
+              <span class="card-badge">30 питань</span>
+              <h3>А що ви вже знаєте?</h3>
+              <p>Перевірте політичну грамотність у нашому квізі. Після кожної відповіді є пояснення, а наприкінці — ваш результат.</p>
+              <button class="button button-secondary" type="button" data-quiz-open aria-controls="quiz-flyout" aria-expanded="false">Спробувати квіз</button>
             </article>
           </div>
         </div>
@@ -361,7 +372,7 @@
         <div class="container">
           <div class="section-heading reveal">
             <p class="eyebrow" data-content="reportsSummary.eyebrow">Звіти організації</p>
-            <h2 class="section-title" data-content="reportsSummary.title">На головній достатньо короткого блоку з висновками та переходом на окрему сторінку звітності.</h2>
+            <h2 class="section-title" data-content="reportsSummary.title">Відкрито про результати.</h2>
           </div>
 
           <div class="finance-grid">
@@ -408,7 +419,7 @@
         <div class="container">
           <div class="section-heading reveal">
             <p class="eyebrow" data-content="feedback.eyebrow">Зворотний зв'язок</p>
-            <h2 class="section-title" data-content="feedback.title">Окремий блок для звернень, пропозицій і скарг робить сайт сервісним, а не лише презентаційним.</h2>
+            <h2 class="section-title" data-content="feedback.title">Ми відкриті до вашого голосу.</h2>
           </div>
 
           <div class="feedback-grid">
@@ -438,7 +449,7 @@
         <div class="container contact-grid">
           <div class="contact-copy reveal">
             <p class="eyebrow" data-content="contact.eyebrow">Контакти</p>
-            <h2 class="section-title" data-content="contact.title">Потрібна співпраця, консультація або окрема програма для вашої команди чи громади?</h2>
+            <h2 class="section-title" data-content="contact.title">Давайте створювати зміни разом.</h2>
             <p data-content="contact.paragraph">
               Напишіть нам, якщо хочете запустити спільний проєкт, замовити освітній або policy-формат,
               обговорити партнерство чи запросити команду до роботи з молодіжною політикою.
@@ -510,8 +521,8 @@
     </aside>
   </div>
 
-  <script src="./content.js"></script>
-  <script src="./quiz.js"></script>
-  <script src="./script.js"></script>
+  <script src="./content.js?v=20260914"></script>
+  <script src="./quiz.js?v=20260914"></script>
+  <script src="./script.js?v=20260914"></script>
 </body>
 </html>

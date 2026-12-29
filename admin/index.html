@@ -271,6 +271,13 @@
         siteName: "Назва сайту",
         siteSubtitle: "Підзаголовок сайту",
         hero: "Перший екран (Hero)",
+        stats: "Цифри (статистика)",
+        oneValue: "Цифра 1",
+        oneLabel: "Підпис 1",
+        twoValue: "Цифра 2",
+        twoLabel: "Підпис 2",
+        threeValue: "Цифра 3",
+        threeLabel: "Підпис 3",
         eyebrow: "Надзаголовок",
         kicker: "Мітка зверху",
         title: "Заголовок",
@@ -280,25 +287,108 @@
         lead: "Опис",
         text: "Опис",
         primaryCtaLabel: "Кнопка 1 — текст",
-        primaryCtaHref: "Кнопка 1 — посилання",
         secondaryCtaLabel: "Кнопка 2 — текст",
-        secondaryCtaHref: "Кнопка 2 — посилання",
+        primaryBtn: "Кнопка 1 — текст",
+        secondaryBtn: "Кнопка 2 — текст",
         about: "Про організацію",
-        paragraphs: "Абзаци",
+        paragraphs: "Абзац",
+        orgCards: "Картки (Візія / Місія / Портфоліо / Команда)",
+        visionLabel: "Візія — мітка",
+        visionTitle: "Візія — заголовок",
+        visionText: "Візія — текст",
+        missionLabel: "Місія — мітка",
+        missionTitle: "Місія — заголовок",
+        missionText: "Місія — текст",
+        portfolioLabel: "Портфоліо — мітка",
+        portfolioTitle: "Портфоліо — заголовок",
+        portfolioText: "Портфоліо — текст",
+        teamLabel: "Команда — мітка",
+        teamTitle: "Команда — заголовок",
+        teamText: "Команда — текст",
+        governance: "Як ми працюємо",
+        partnersEyebrow: "Партнери — мітка",
+        partnersTitle: "Партнери — заголовок",
         services: "Послуги",
+        formats: "Формати співпраці",
+        oneTitle: "Формат 1 — назва",
+        oneDuration: "Формат 1 — тривалість",
+        oneText: "Формат 1 — опис",
+        twoTitle: "Формат 2 — назва",
+        twoDuration: "Формат 2 — тривалість",
+        twoText: "Формат 2 — опис",
+        threeTitle: "Формат 3 — назва",
+        threeDuration: "Формат 3 — тривалість",
+        threeText: "Формат 3 — опис",
+        portfolio: "Кейси та портфоліо",
+        stories: "Історії успіху",
+        story1Label: "Історія 1 — мітка",
+        story1Title: "Історія 1 — місто",
+        story1Text: "Історія 1 — текст",
+        story2Label: "Історія 2 — мітка",
+        story2Title: "Історія 2 — місто",
+        story2Text: "Історія 2 — текст",
+        story3Label: "Історія 3 — мітка",
+        story3Title: "Історія 3 — заголовок",
+        story3Text: "Історія 3 — текст",
+        story3Link: "Історія 3 — текст кнопки",
         coursesPreview: "Блок курсів на головній",
-        reportsSummary: "Блок звітів на головній",
+        reportsSummary: "Звіти та фінанси на головній",
+        year1: "Рік 1",
+        amount1: "Сума 1",
+        text1: "Опис 1",
+        note1a: "Донор / рядок 1а",
+        note1b: "Донор / рядок 1б",
+        year2: "Рік 2",
+        amount2: "Сума 2",
+        text2: "Опис 2",
+        note2a: "Рядок 2а",
+        note2b: "Рядок 2б",
+        ctaBtn: "Текст кнопки",
         feedback: "Зворотний зв'язок",
-        contact: "Контакти",
+        contact: "Контакти та футер",
         paragraph: "Текст опису",
         address: "Адреса",
         phone: "Телефон",
         email: "Email",
+        footerText: "Текст у футері",
+        footer: "Футер",
         catalog: "Каталог курсів",
         certification: "Сертифікація",
         overview: "Огляд звітності",
-        transparency: "Прозорість"
+        transparency: "Прозорість",
+        row1Year: "Рік 1",
+        row1Text: "Опис 1",
+        row1Btn: "Кнопка 1",
+        row2Year: "Рік 2",
+        row2Text: "Опис 2",
+        row2Btn: "Кнопка 2",
+        step1Title: "Етап 1 — заголовок",
+        step1Text: "Етап 1 — опис",
+        step2Title: "Етап 2 — заголовок",
+        step2Text: "Етап 2 — опис",
+        step3Title: "Етап 3 — заголовок",
+        step3Text: "Етап 3 — опис"
       };
+
+      const HIDDEN_KEYS = new Set(["primaryCtaHref", "secondaryCtaHref"]);
+
+      function humanLabel(key) {
+        if (LABELS[key]) return LABELS[key];
+        const mCard = key.match(/^(card|case)(\d+)(Badge|Title|Text|Btn|Item\d+)$/);
+        if (mCard) {
+          const kind = mCard[1] === "case" ? "Кейс" : "Картка";
+          const num = mCard[2];
+          const partMap = {
+            Badge: "мітка",
+            Title: "заголовок",
+            Text: "опис",
+            Btn: "кнопка"
+          };
+          const part = partMap[mCard[3]] || mCard[3].replace("Item", "пункт ");
+          return `${kind} ${num} — ${part}`;
+        }
+        return key;
+      }
 
       function showStatus(el, text, kind) {
         el.textContent = text;
@@ -353,16 +443,17 @@
           editorBody.appendChild(h2);
 
           Object.keys(val).forEach((subKey) => {
+            if (HIDDEN_KEYS.has(subKey) || /Href$/i.test(subKey)) return;
             const subVal = val[subKey];
             if (Array.isArray(subVal)) {
               subVal.forEach((item, idx) => {
                 editorBody.appendChild(
-                  makeField(`${LABELS[subKey] || subKey} ${idx + 1}`, item, (v) => { subVal[idx] = v; }, true, `${key}.${subKey}.${idx}`)
+                  makeField(`${humanLabel(subKey)} ${idx + 1}`, item, (v) => { subVal[idx] = v; }, true, `${key}.${subKey}.${idx}`)
                 );
               });
             } else if (typeof subVal === "string") {
               editorBody.appendChild(
-                makeField(LABELS[subKey] || subKey, subVal, (v) => { val[subKey] = v; }, subVal.length > 85, `${key}.${subKey}`)
+                makeField(humanLabel(subKey), subVal, (v) => { val[subKey] = v; }, subVal.length > 85, `${key}.${subKey}`)
               );
             }
           });

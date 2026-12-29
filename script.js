@@ -15,6 +15,25 @@ navToggle?.addEventListener('click', () => {
   navToggle.setAttribute('aria-label', open ? 'Закрити меню' : 'Відкрити меню');
 });
 navLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link) return;
+  const href = link.getAttribute('href');
+  if (!href || href === '#') return;
+  const target = href === '#top' ? document.documentElement : document.getElementById(href.slice(1));
+  if (!target) return;
+  event.preventDefault();
+  closeMenu();
+  if (href === '#top') {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  if (window.location.hash) {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+});
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') closeMenu();
 });

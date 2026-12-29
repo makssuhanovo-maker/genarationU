@@ -68,4 +68,32 @@
     .catch((error) => {
       console.error(error);
     });
+
+  // Same-origin live preview hook for /admin/ visual editor
+  let highlightedEl = null;
+  window.addEventListener("message", (event) => {
+    if (event.origin !== window.location.origin) return;
+    const msg = event.data;
+    if (!msg || msg.source !== "genu-admin") return;
+
+    if (msg.type === "preview-content" && msg.page === page && msg.data) {
+      applyContent(msg.data);
+    }
+
+    if (msg.type === "highlight" && typeof msg.path === "string") {
+      if (highlightedEl) {
+        highlightedEl.style.outline = "";
+        highlightedEl.style.outlineOffset = "";
+        highlightedEl.style.backgroundColor = "";
+      }
+      const target = document.querySelector(`[data-content="${CSS.escape(msg.path)}"]`);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        target.style.outline = "3px solid #f7d843";
+        target.style.outlineOffset = "6px";
+        target.style.backgroundColor = "rgba(247, 216, 67, 0.18)";
+        highlightedEl = target;
+      }
+    }
+  });
 })();

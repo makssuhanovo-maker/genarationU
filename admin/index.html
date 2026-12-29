@@ -44,7 +44,19 @@
     .topbar img { height: 36px; display: block; }
     .topbar-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .user-pill { font-size: 12px; font-weight: 700; color: var(--muted); }
-    .wrap { width: min(920px, calc(100% - 32px)); margin: 36px auto 64px; }
+    .wrap { width: min(1440px, calc(100% - 28px)); margin: 20px auto 48px; }
+    .split { display: grid; grid-template-columns: minmax(340px, 460px) 1fr; gap: 18px; align-items: start; }
+    .split.is-quiz { grid-template-columns: 1fr; max-width: 920px; margin: 0 auto; }
+    .editor-col { max-height: calc(100dvh - 150px); overflow-y: auto; }
+    .preview-col { position: sticky; top: 78px; background: var(--white); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: 0 12px 32px #113b8012; }
+    .preview-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--paper); font-size: 12px; font-weight: 700; color: var(--muted); }
+    .preview-frame { width: 100%; height: calc(100dvh - 205px); min-height: 520px; border: 0; display: block; background: var(--paper); }
+    @media (max-width: 1020px) {
+      .split { grid-template-columns: 1fr; }
+      .editor-col { max-height: none; }
+      .preview-col { position: static; }
+      .preview-frame { height: 520px; }
+    }
     .card {
       background: var(--white);
       border: 1px solid var(--line);
@@ -185,13 +197,23 @@
 
     <div id="editor-status" class="status" hidden></div>
 
-    <section class="card">
-      <div id="editor-body"></div>
-      <div class="actions">
-        <button class="btn btn-ghost" type="button" id="reload-btn">Перезавантажити дані</button>
-        <button class="btn btn-accent" type="button" id="save-btn">Зберегти та опублікувати</button>
-      </div>
-    </section>
+    <div class="split" id="split-layout">
+      <section class="card editor-col">
+        <div id="editor-body"></div>
+        <div class="actions">
+          <button class="btn btn-ghost" type="button" id="reload-btn">Перезавантажити дані</button>
+          <button class="btn btn-accent" type="button" id="save-btn">Зберегти та опублікувати</button>
+        </div>
+      </section>
+
+      <aside class="preview-col" id="preview-col">
+        <div class="preview-bar">
+          <span>Живий перегляд — натисни на поле зліва, щоб підсвітити на сайті</span>
+          <a class="btn btn-ghost" style="padding:5px 10px;font-size:11px;" id="preview-open-link" href="/" target="_blank" rel="noopener">Нова вкладка ↗</a>
+        </div>
+        <iframe id="preview-frame" class="preview-frame" title="Живий перегляд сайту" src="/"></iframe>
+      </aside>
+    </div>
   </main>
 
   <script>
@@ -210,6 +232,36 @@
       const saveBtn = document.getElementById("save-btn");
       const reloadBtn = document.getElementById("reload-btn");
       const tabs = [...document.querySelectorAll(".tab")];
+      const splitLayout = document.getElementById("split-layout");
+      const previewCol = document.getElementById("preview-col");
+      const previewFrame = document.getElementById("preview-frame");
+      const previewOpenLink = document.getElementById("preview-open-link");
+
+      const PREVIEW_URLS = {
+        site: "/",
+        courses: "/courses.html",
+        reports: "/reports.html"
+      };
+
+      function pushPreviewContent() {
+        if (!currentData || activeFile === "quiz-politics" || !previewFrame.contentWindow) return;
+        previewFrame.contentWindow.postMessage(
+          { source: "genu-admin", type: "preview-content", page: activeFile, data: currentData },
+          window.location.origin
+        );
+      }
+
+      function highlightInPreview(path) {
+        if (!path || activeFile === "quiz-politics" || !previewFrame.contentWindow) return;
+        previewFrame.contentWindow.postMessage(
+          { source: "genu-admin", type: "highlight", path },
+          window.location.origin
+        );
+      }
+
+      previewFrame.addEventListener("load", () => {
+        pushPreviewContent();
+      });
 
       let activeFile = "site";
       let currentSha = null;
@@ -259,7 +311,7 @@
         el.textContent = "";
       }
 
-      function makeField(labelText, value, onChange, multiline) {
+      function makeField(labelText, value, onChange, multiline, previewPath) {
         const wrap = document.createElement("div");
         wrap.className = "field";
         const label = document.createElement("label");
@@ -267,7 +319,13 @@
         const input = document.createElement(multiline ? "textarea" : "input");
         if (!multiline) input.type = "text";
         input.value = value ?? "";
-        input.addEventListener("input", () => onChange(input.value));
+        input.addEventListener("focus", () => {
+          if (previewPath) highlightInPreview(previewPath);
+        });
+        input.addEventListener("input", () => {
+          onChange(input.value);
+          pushPreviewContent();
+        });
         wrap.append(label, input);
         return wrap;
       }
@@ -282,7 +340,7 @@
           const val = obj[key];
           if (typeof val === "string") {
             hasRoot = true;
-            rootFields.appendChild(makeField(LABELS[key] || key, val, (v) => { obj[key] = v; }, val.length > 90));
+            rootFields.appendChild(makeField(LABELS[key] || key, val, (v) => { obj[key] = v; }, val.length > 90, key));
           }
         });
         if (hasRoot) editorBody.appendChild(rootFields);
@@ -299,12 +357,12 @@
             if (Array.isArray(subVal)) {
               subVal.forEach((item, idx) => {
                 editorBody.appendChild(
-                  makeField(`${LABELS[subKey] || subKey} ${idx + 1}`, item, (v) => { subVal[idx] = v; }, true)
+                  makeField(`${LABELS[subKey] || subKey} ${idx + 1}`, item, (v) => { subVal[idx] = v; }, true, `${key}.${subKey}.${idx}`)
                 );
               });
             } else if (typeof subVal === "string") {
               editorBody.appendChild(
-                makeField(LABELS[subKey] || subKey, subVal, (v) => { val[subKey] = v; }, subVal.length > 85)
+                makeField(LABELS[subKey] || subKey, subVal, (v) => { val[subKey] = v; }, subVal.length > 85, `${key}.${subKey}`)
               );
             }
           });
@@ -398,6 +456,18 @@
       async function loadFile(fileKey) {
         activeFile = fileKey;
         tabs.forEach((t) => t.classList.toggle("is-active", t.dataset.file === fileKey));
+        const previewUrl = PREVIEW_URLS[fileKey];
+        if (previewUrl) {
+          splitLayout.classList.remove("is-quiz");
+          previewCol.hidden = false;
+          previewOpenLink.href = previewUrl;
+          if (new URL(previewFrame.src, window.location.origin).pathname !== previewUrl) {
+            previewFrame.src = previewUrl;
+          }
+        } else {
+          splitLayout.classList.add("is-quiz");
+          previewCol.hidden = true;
+        }
         clearStatus(editorStatus);
         editorBody.innerHTML = "<p class='lead'>Завантажуємо...</p>";
         saveBtn.disabled = true;
@@ -420,6 +490,7 @@
             renderQuizEditor(currentData);
           } else {
             renderObjectEditor(currentData);
+            pushPreviewContent();
           }
           saveBtn.disabled = false;
         } catch {

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#042c60" />
+    <title>Можливості в громаді — Молодіжна візія Чернігівщини</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="opportunities-page">
+    <a class="skip-link" href="#registry">Перейти до реєстру</a>
+    <div class="page-noise" aria-hidden="true"></div>
+    <header class="site-header" id="top">
+      <div class="shell header-inner">
+        <a class="brand" href="./" aria-label="На головну сторінку">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="brand-copy"><strong>Молодіжна візія</strong><span>Чернігівщина · 2026</span></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-label">Меню</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
+        <nav class="site-nav" id="site-nav" aria-label="Основна навігація">
+          <a href="./#about">Про візію</a><a href="./#signals">Сигнали</a><a href="./#solutions">Рішення</a><a href="./#research">Дослідження</a><a class="is-current" href="./opportunities.html" aria-current="page">Можливості</a><a href="./documents/molodizhna-viziia-chernihivshchyny-2030.pdf" download>Повна версія</a>
+        </nav>
+      </div>
+    </header>
+    <main id="registry">
+      <section class="opportunities-hero">
+        <div class="shell opportunities-hero-grid">
+          <div><p class="overline"><span></span> Практичний інструмент</p><h1>Можливості <em>у громаді.</em></h1><p>Відкритий реєстр для молоді, молодіжних рад, громад і партнерів. Тут зібрано контакти, молодіжні простори, програми, стратегії, бюджети та індекс взаємодії молоді і влади для всіх 57 громад Чернігівщини.</p></div>
+          <aside class="registry-note"><span>Як користуватися</span><b>Оберіть район або знайдіть громаду за назвою.</b><p>Розгорніть картку громади, щоб побачити повні назви документів, пріоритети, контакти й посилання на джерела.</p></aside>
+        </div>
+      </section>
+      <section class="registry-stats" aria-label="Підсумки реєстру"><div class="shell registry-stats-grid" id="registry-stats"></div></section>
+      <section class="registry-index-intro"><div class="shell registry-index-inner"><div><span class="section-label">Індекс взаємодії молоді та влади</span><p>Підсумкова оцінка кожної громади за шкалою <b>від 0 до 4</b>: інституційна основа, молодіжна участь і діалог із владою. Оцінка спирається на документи та відкриті джерела; вона показує наявність механізмів, а не якість їх реалізації.</p></div><a class="button button-outline" href="./documents/indeks-molodizhnoi-uchasti-chernihivshchyny-2026.pdf" download>Скачати Індекс <span>↓</span></a></div></section>
+      <section class="registry-section section">
+        <div class="shell">
+          <div class="registry-heading"><div><span class="section-label">Реєстр</span><h2>Знайдіть потрібну громаду.</h2></div><p>Для кожної громади подано дані без скорочень: контакти, молодіжна інфраструктура, цільові та суміжні програми, стратегічні пріоритети й бюджети.</p></div>
+          <div class="registry-controls" aria-label="Керування реєстром">
+            <label class="registry-search"><span>Пошук</span><input id="registry-search" type="search" placeholder="Назва громади, район або ключове слово" /></label>
+            <label><span>Район</span><select id="district-filter"><option value="">Усі райони</option></select></label>
+            <label><span>Молодіжна рада</span><select id="council-filter"><option value="">Будь-який статус</option><option value="active">Діє</option><option value="missing">Не діє / інформація відсутня</option></select></label>
+            <label><span>Показати</span><select id="resource-filter"><option value="">Усі громади</option><option value="space">З молодіжним простором</option><option value="program">З цільовою програмою</option><option value="strategy">З актуальною стратегією</option></select></label>
+            <label><span>Сортування</span><select id="sort-select"><option value="community">За назвою громади</option><option value="district">За районом</option><option value="council">За статусом ради</option><option value="index-desc">Індекс: від вищого</option><option value="index-asc">Індекс: від нижчого</option></select></label>
+          </div>
+          <div class="registry-result-line"><p id="registry-count" aria-live="polite"></p><button class="registry-reset" type="button" id="registry-reset">Скинути фільтри</button></div>
+          <div class="registry-table-wrap"><table class="registry-table"><thead><tr><th>Громада</th><th>Молодіжна рада</th><th>Індекс взаємодії <span class="index-scale">0–4</span></th><th>Можливості</th><th>Документи</th><th><span class="visually-hidden">Деталі</span></th></tr></thead><tbody id="registry-body"></tbody></table></div>
+        </div>
+      </section>
+      <section class="registry-footnote"><div class="shell"><p><b>Про реєстр.</b> Реєстр можливостей сформовано за підсумками аналізу адміністративних даних Департаменту сім'ї, молоді та спорту Чернігівської ОДА та сайтів місцевих рад відповідних територіальних громад. У разі відсутності актуальної інформації про вашу громаду просимо надіслати уточнення нам на <a href="mailto:ugeneration2023@gmail.com?subject=%D0%A3%D1%82%D0%BE%D1%87%D0%BD%D0%B5%D0%BD%D0%BD%D1%8F%20%D0%B4%D0%B0%D0%BD%D0%B8%D1%85%20%D0%BF%D1%80%D0%BE%20%D0%B3%D1%80%D0%BE%D0%BC%D0%B0%D0%B4%D1%83">офіційну пошту</a>.</p></div></section>
+      <section class="registry-contribute" aria-labelledby="registry-contribute-title"><div class="shell registry-contribute-inner"><div><span class="section-label">Оновлення реєстру</span><h2 id="registry-contribute-title">Є інформація про громаду?</h2><p>Напишіть нам, якщо потрібно додати або уточнити контакти, молодіжний простір, програму чи іншу можливість. Команда перевірить дані та включить їх до наступного оновлення реєстру.</p></div><a class="button button-blue" href="mailto:ugeneration2023@gmail.com?subject=%D0%9E%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8F%20%D1%80%D0%B5%D1%94%D1%81%D1%82%D1%80%D1%83%20%D0%BC%D0%BE%D0%B6%D0%BB%D0%B8%D0%B2%D0%BE%D1%81%D1%82%D0%B5%D0%B9">Написати нам <span>↗</span></a></div></section>
+    </main>
+    <footer class="site-footer"><div class="shell footer-grid"><div><a class="brand brand-footer" href="./"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand-copy"><strong>Молодіжна візія</strong><span>Чернігівщина · 2026</span></span></a><p>Аналітичне дослідження про участь молоді у формуванні місцевої політики в громадах Чернігівської області.</p></div><div class="footer-meta"><p>Матеріал підготовлено в межах проєкту, що реалізується ГО «Покоління Ю» у співпраці з Молодіжною радою при Чернігівській обласній державній адміністрації та Департаментом сім’ї, молоді та спорту Чернігівської обласної державної адміністрації за підтримки Фонду «Аскольд і Дір», що адмініструється ІСАР Єднання в межах проєкту «Сильне громадянське суспільство України – рушій реформ і демократії» за фінансування Норвегії та Швеції. Зміст публікації є відповідальністю ГО «Покоління Ю» та не є відображенням поглядів урядів Норвегії, Швеції або ІСАР Єднання.</p><img class="partner-logos" src="./images/partner-logos.png" alt="Логотипи Норвегії, Швеції, ІСАР Єднання, Фонду Аскольд і Дір та ГО Покоління Ю" /><a href="https://www.instagram.com/ugeneration.ua" target="_blank" rel="noreferrer">@ugeneration.ua ↗</a></div></div></footer>
+    <script src="./opportunities-data.js"></script><script src="./opportunities.js"></script>
+  </body>
+</html>

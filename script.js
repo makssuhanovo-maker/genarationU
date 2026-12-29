@@ -4,6 +4,52 @@ const navLinks = [...document.querySelectorAll('.site-nav a')];
 const header = document.querySelector('.site-header');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Theme switcher (follows OS prefers-color-scheme by default; manual click overrides)
+const themeBtn = document.querySelector('[data-theme-toggle]');
+const brandLogo = document.querySelector('[data-brand-logo]');
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+const systemLightQuery = matchMedia('(prefers-color-scheme: light)');
+
+const getSavedTheme = () => {
+  try {
+    const saved = localStorage.getItem('genu-theme');
+    return saved === 'light' || saved === 'dark' ? saved : null;
+  } catch (e) {
+    return null;
+  }
+};
+
+const applyTheme = (theme) => {
+  const isLight = theme === 'light';
+  if (isLight) document.documentElement.dataset.theme = 'light';
+  else delete document.documentElement.dataset.theme;
+  if (brandLogo) {
+    brandLogo.src = isLight
+      ? './assets/logo-horizontal-blue.svg'
+      : './assets/logo-horizontal-white.svg';
+  }
+  if (themeMeta) {
+    themeMeta.setAttribute('content', isLight ? '#ffffff' : '#042c60');
+  }
+  themeBtn?.setAttribute('aria-pressed', String(isLight));
+  themeBtn?.setAttribute('aria-label', isLight ? 'Увімкнути темну синю тему' : 'Увімкнути світлу білу тему');
+};
+
+const resolveInitialTheme = () => getSavedTheme() || (systemLightQuery.matches ? 'light' : 'dark');
+applyTheme(resolveInitialTheme());
+
+systemLightQuery.addEventListener?.('change', (e) => {
+  if (!getSavedTheme()) {
+    applyTheme(e.matches ? 'light' : 'dark');
+  }
+});
+
+themeBtn?.addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  applyTheme(next);
+  try { localStorage.setItem('genu-theme', next); } catch (e) {}
+});
+
 const closeMenu = () => {
   siteNav?.classList.remove('is-open');
   navToggle?.setAttribute('aria-expanded', 'false');
@@ -61,6 +107,7 @@ function updateNavigation() {
   const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
   const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
   progressBar.style.transform = `scaleX(${ratio})`;
+  header?.classList.toggle('is-scrolled', window.scrollY > 12);
 
   const marker = (header?.getBoundingClientRect().height || 80) + 100;
   let active = null;
@@ -85,16 +132,7 @@ window.addEventListener('load', scheduleNavigation);
 document.addEventListener('content:loaded', scheduleNavigation);
 updateNavigation();
 
-// Seamless editorial marquee for manifesto strip
-const manifesto = document.querySelector('.manifesto-strip');
-if (manifesto && !reducedMotion) {
-  const itemsHtml = manifesto.innerHTML;
-  const chunk = `${itemsHtml}<span aria-hidden="true">↗</span>${itemsHtml}<span aria-hidden="true">✳</span>`;
-  manifesto.classList.add('is-marquee');
-  manifesto.innerHTML = `<div class="manifesto-track">${chunk}${chunk}</div>`;
-}
-
-// Staggered scroll reveals + meter bar fill + stat count-up
+// Staggered scroll reveals + animated finance meters
 if ('IntersectionObserver' in window && !reducedMotion) {
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -104,7 +142,6 @@ if ('IntersectionObserver' in window && !reducedMotion) {
     });
   }, { threshold: 0, rootMargin: '0px 0px -30px 0px' });
 
-  // Assign gentle stagger delay to sibling reveal cards
   document.querySelectorAll('.reveal').forEach(element => {
     const parent = element.parentElement;
     if (parent) {
@@ -120,7 +157,6 @@ if ('IntersectionObserver' in window && !reducedMotion) {
     }
   });
 
-  // Animate finance progress meters smoothly on reveal
   const meterObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
@@ -135,30 +171,29 @@ if ('IntersectionObserver' in window && !reducedMotion) {
       meterObserver.observe(bar);
     }
   });
+}
 
-  // Smooth count-up animation for hero KPI numbers
-  const statNodes = document.querySelectorAll('.hero-stats dt');
-  const counterObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      counterObserver.unobserve(entry.target);
-      const node = entry.target;
-      const raw = node.textContent.trim();
-      const match = raw.match(/^(\d+)(.*)$/);
-      if (!match) return;
-      const target = Number(match[1]);
-      const suffix = match[2];
-      const duration = 950;
-      const start = performance.now();
-      const tick = now => {
-        const progress = Math.min(1, (now - start) / duration);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        node.textContent = `${Math.round(target * eased)}${suffix}`;
-        if (progress < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    });
-  }, { threshold: 0.5 });
-
-  statNodes.forEach(node => counterObserver.observe(node));
+// Horizontal projects rail controls with smart disabled states
+const projectsRail = document.querySelector('[data-projects-rail]');
+const prevRailBtn = document.querySelector('[data-carousel-prev]');
+const nextRailBtn = document.querySelector('[data-carousel-next]');
+if (projectsRail) {
+  const scrollAmount = () => {
+    const card = projectsRail.querySelector('.project-tile');
+    return card ? card.getBoundingClientRect().width + 20 : 346;
+  };
+  const syncRailButtons = () => {
+    const max = Math.max(0, projectsRail.scrollWidth - projectsRail.clientWidth - 4);
+    if (prevRailBtn) prevRailBtn.disabled = projectsRail.scrollLeft <= 4;
+    if (nextRailBtn) nextRailBtn.disabled = projectsRail.scrollLeft >= max;
+  };
+  prevRailBtn?.addEventListener('click', () => {
+    projectsRail.scrollBy({ left: -scrollAmount(), behavior: reducedMotion ? 'auto' : 'smooth' });
+  });
+  nextRailBtn?.addEventListener('click', () => {
+    projectsRail.scrollBy({ left: scrollAmount(), behavior: reducedMotion ? 'auto' : 'smooth' });
+  });
+  projectsRail.addEventListener('scroll', syncRailButtons, { passive: true });
+  window.addEventListener('resize', syncRailButtons);
+  syncRailButtons();
 }

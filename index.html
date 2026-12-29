@@ -20,29 +20,38 @@
   <meta name="twitter:title" content="Покоління Ю | Молодь, що змінює країну">
   <meta name="twitter:description" content="Освіта, адвокація, менторство та сильні молодіжні спільноти в Україні.">
   <meta name="twitter:image" content="https://www.generationu.space/assets/og-cover.jpg">
-  <meta name="theme-color" content="#113b80">
+  <meta name="theme-color" content="#042c60">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Rubik:wght@500;700;800;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   >
   <link rel="icon" type="image/svg+xml" href="./assets/favicon-yu.svg">
-  <link rel="stylesheet" href="./styles.css?v=20261230">
+  <link rel="stylesheet" href="./styles.css?v=20261230f">
+  <script>try{var t=localStorage.getItem('genu-theme');if(t==='light'||(!t&&matchMedia('(prefers-color-scheme:light)').matches))document.documentElement.dataset.theme='light';}catch(e){}</script>
 </head>
 <body data-content-page="site">
   <div class="page-shell">
     <header class="site-header" id="top">
       <div class="container nav-wrap">
         <a class="brand" href="#top" aria-label="Покоління Ю — на головну">
-          <img class="brand-logo" src="./assets/logo-horizontal-blue.svg" alt="Покоління Ю">
+          <img class="brand-logo" data-brand-logo src="./assets/logo-horizontal-white.svg" alt="Покоління Ю">
         </a>
 
         <div class="header-actions">
           <nav class="site-nav" id="site-nav" aria-label="Основна навігація">
+            <div class="nav-dropdown">
+              <a class="nav-dropdown-trigger" href="#portfolio" aria-haspopup="true">Проєкти <span class="nav-caret" aria-hidden="true">▾</span></a>
+              <div class="nav-dropdown-menu" role="menu">
+                <a role="menuitem" href="./project-advocacy.html">Школа адвокації<span>Навчання, менторство та локальні кампанії</span></a>
+                <a role="menuitem" href="./project-lawmaker.html">Школа законотворця<span>Законодавчий процес і політична участь</span></a>
+                <a role="menuitem" href="./project-uagent.html">U-Agent<span>Мережа тренерів і локальних лідерів</span></a>
+                <a role="menuitem" href="./vision/">Візія Чернігівщини<span>Аналітичне дослідження та реєстр можливостей</span></a>
+              </div>
+            </div>
             <a href="#about">Організація</a>
             <a href="#services">Послуги</a>
-            <a href="#portfolio">Кейси</a>
             <a href="#courses">Курси</a>
             <a href="#reports-summary">Звіти</a>
             <a href="#feedback">Зворотний зв'язок</a>
@@ -62,6 +71,10 @@
             </div>
           </nav>
 
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Перемкнути тему (темна / світла)" title="Перемкнути тему">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
           <button class="quiz-launch" type="button" data-quiz-open aria-controls="quiz-flyout" aria-expanded="false">Квіз</button>
           <div class="social-links social-links-desktop" aria-label="Соціальні мережі">
             <a class="social-link" href="https://www.instagram.com/ugeneration.ua" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
@@ -87,62 +100,97 @@
     </header>
 
     <main>
-      <section class="hero section">
-        <div class="hero-stage">
-          <div class="hero-overlay container">
-            <div class="hero-copy">
-              <p class="eyebrow" data-content="hero.eyebrow">Громадська організація</p>
+      <section class="hero hero-banner section">
+        <div class="container">
+          <div class="hero-canvas">
+            <img class="hero-canvas-img" src="./assets/hero-wide.jpg?v=4" alt="Команда та учасники заходу Покоління Ю під час спільної роботи" fetchpriority="high">
+            <div class="hero-canvas-scrim" aria-hidden="true"></div>
+            <div class="hero-canvas-content">
+              <p class="eyebrow" data-content="hero.eyebrow">Громадська організація «Покоління Ю»</p>
               <h1 class="hero-title-stack">
                 <span class="hero-title-band hero-title-band-light" data-content="hero.titlePrimary">Молодь</span>
-                <span class="hero-title-band hero-title-band-dark" data-content="hero.titleAccent">має голос.</span>
+                <span class="hero-title-band hero-title-band-dark" data-content="hero.titleAccent">має голос</span>
               </h1>
-              <p class="hero-tagline" data-content="hero.titleSecondary">І силу змінювати країну.</p>
+              <p class="hero-tagline" data-content="hero.titleSecondary">І силу змінювати країну</p>
               <p class="hero-lead hero-lead-overlay" data-content="hero.lead">
                 Ми навчаємо молодь взаємодіяти з владою, реалізовувати власні ініціативи та
                 впливати на розвиток громад через адвокацію, участь і співпрацю.
               </p>
-
-              <div class="hero-actions">
-                <a class="button button-primary" href="#services" data-content="hero.primaryCtaLabel" data-content-attr="href:hero.primaryCtaHref">Переглянути послуги</a>
-                <a class="button button-secondary" href="./courses.html" data-content="hero.secondaryCtaLabel" data-content-attr="href:hero.secondaryCtaHref">Освітні курси</a>
-              </div>
             </div>
-
-            <figure class="hero-visual">
-              <div class="hero-photo-wrap">
-                <img class="hero-background" src="./assets/hero-community.jpg?v=2" alt="Усміхнені учасники Школи законотворця 4.0 Покоління Ю під час роботи" fetchpriority="high">
-                <svg class="hero-scribble" viewBox="0 0 500 160" fill="none" aria-hidden="true"><path d="M-20 125C80 135 105 12 220 36S422 177 465 86 288-7 342 62s137 52 180 37" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
-              </div>
-              <span class="hero-stamp" aria-hidden="true">ТВІЙ ГОЛОС<span>↗</span>МАЄ ЗНАЧЕННЯ</span>
-              <figcaption><span class="status-dot"></span> Навчаємося. Об'єднуємося. Діємо. <span>Школа законотворця / Україна</span></figcaption>
-            </figure>
           </div>
-        </div>
-        <div class="container">
-          <dl class="hero-stats hero-stats-mobile reveal">
-            <div>
-              <dt data-content="stats.oneValue">750+</dt>
-              <dd data-content="stats.oneLabel">учасників заходів</dd>
-            </div>
-            <div>
-              <dt data-content="stats.twoValue">10</dt>
-              <dd data-content="stats.twoLabel">впроваджених кампаній</dd>
-            </div>
-            <div>
-              <dt data-content="stats.threeValue">20</dt>
-              <dd data-content="stats.threeLabel">громад-учасниць</dd>
-            </div>
-          </dl>
         </div>
       </section>
 
-      <div class="manifesto-strip" aria-label="Наш підхід"><span>Знання</span><span aria-hidden="true">↗</span><span>Спільнота</span><span aria-hidden="true">↗</span><span>Дія</span><span aria-hidden="true">✳</span><span>Зміни</span></div>
+      <section class="section projects-band" id="portfolio">
+        <div class="container">
+          <div class="section-heading section-heading-row reveal">
+            <div>
+              <p class="eyebrow" data-content="portfolio.eyebrow">Проєкти</p>
+              <h2 class="section-title" data-content="portfolio.title">Від ідеї до реальних змін.</h2>
+            </div>
+            <div class="carousel-controls" aria-label="Гортати проєкти">
+              <button class="carousel-btn" type="button" data-carousel-prev aria-label="Попередні проєкти">←</button>
+              <button class="carousel-btn" type="button" data-carousel-next aria-label="Наступні проєкти">→</button>
+            </div>
+          </div>
+
+          <div class="projects-rail" data-projects-rail>
+            <article class="project-tile reveal" id="project-advocacy">
+              <a href="./project-advocacy.html" class="project-tile-photo">
+                <img src="./assets/case-advocacy.jpg" alt="Презентація карти стейкхолдерів на Школі адвокації в Бучі" loading="lazy">
+                <span class="case-photo-tag">01</span>
+              </a>
+              <div class="project-tile-body">
+                <h3 data-content="portfolio.case1Title">Школа адвокації</h3>
+                <p data-content="portfolio.case1Text">Програма для молоді в громадах, яка поєднує навчання, менторство і запуск локальних кампаній.</p>
+                <a class="button button-secondary project-tile-btn" href="./project-advocacy.html">Відкрити сторінку проєкту</a>
+              </div>
+            </article>
+
+            <article class="project-tile reveal" id="project-lawmaker">
+              <a href="./project-lawmaker.html" class="project-tile-photo">
+                <img src="./assets/case-lawmaker.jpg" alt="Учасники Школи законотворця 4.0 на лекції" loading="lazy">
+                <span class="case-photo-tag">02</span>
+              </a>
+              <div class="project-tile-body">
+                <h3 data-content="portfolio.case2Title">Школа законотворця</h3>
+                <p data-content="portfolio.case2Text">Формат для майбутніх державотворців, який знайомить із законодавчим процесом і політичною участю.</p>
+                <a class="button button-secondary project-tile-btn" href="./project-lawmaker.html">Відкрити сторінку проєкту</a>
+              </div>
+            </article>
+
+            <article class="project-tile reveal" id="project-uagent">
+              <a href="./project-uagent.html" class="project-tile-photo">
+                <img src="./assets/hero-community.jpg?v=2" alt="Учасники спільноти U-Agent Покоління Ю" loading="lazy">
+                <span class="case-photo-tag">03</span>
+              </a>
+              <div class="project-tile-body">
+                <h3 data-content="portfolio.case3Title">U-Agent</h3>
+                <p data-content="portfolio.case3Text">Програма для внутрішнього посилення спільноти та підготовки тренерів, координаторів і локальних лідерів.</p>
+                <a class="button button-secondary project-tile-btn" href="./project-uagent.html">Відкрити сторінку проєкту</a>
+              </div>
+            </article>
+
+            <article class="project-tile reveal" id="project-vision">
+              <a href="./vision/" class="project-tile-photo">
+                <img src="./assets/case-vision.jpg" alt="Молодіжний форум Чернігівщини — Молодіжна візія Чернігівщини" loading="lazy">
+                <span class="case-photo-tag">04 · Дослідження</span>
+              </a>
+              <div class="project-tile-body">
+                <h3 data-content="portfolio.case4Title">Молодіжна візія Чернігівщини</h3>
+                <p data-content="portfolio.case4Text">Аналітичне дослідження про збереження людського капіталу, індекс участі, реєстр можливостей та рішення до 2030 року.</p>
+                <a class="button button-secondary project-tile-btn" href="./vision/">Відкрити сторінку проєкту</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
 
       <section class="section" id="about">
         <div class="container split-section">
           <div class="section-copy reveal">
             <p class="eyebrow" data-content="about.eyebrow">Про організацію</p>
-            <h2 class="section-title" data-content="about.title">Великі зміни починаються з нас.</h2>
+            <h2 class="section-title" data-content="about.title">Великі зміни починаються з нас</h2>
             <p data-content="about.paragraphs.0">
               Ми працюємо на перетині політичної освіти, адвокації та молодіжних політик.
               Допомагаємо молодим людям, інститутам громадянського суспільства та органам влади
@@ -153,23 +201,23 @@
               команди, рішення і політики, які працюють у громадах далі.
             </p>
 
-            <div class="org-grid">
-              <article class="org-card">
+            <div class="org-grid org-grid-bento">
+              <article class="org-card org-card-navy">
                 <span class="org-label" data-content="orgCards.visionLabel">Візія</span>
                 <h3 data-content="orgCards.visionTitle">Молодь є повноправним учасником формування державної та місцевої політики.</h3>
                 <p data-content="orgCards.visionText">Ми хочемо бачити середовище, де молодіжний голос не епізодичний, а системний.</p>
               </article>
-              <article class="org-card">
+              <article class="org-card org-card-yellow">
                 <span class="org-label" data-content="orgCards.missionLabel">Місія</span>
                 <h3 data-content="orgCards.missionTitle">Посилювати адвокаційний, освітній та політичний потенціал молоді й молодіжних інституцій.</h3>
                 <p data-content="orgCards.missionText">Поєднуємо навчання, менторство, пілотування рішень і діалог з владою.</p>
               </article>
-              <article class="org-card">
+              <article class="org-card org-card-light">
                 <span class="org-label" data-content="orgCards.portfolioLabel">Портфоліо</span>
                 <h3 data-content="orgCards.portfolioTitle">Працюємо з громадами, молодіжними ІГС, учасниками освітніх програм і публічними інституціями.</h3>
                 <p data-content="orgCards.portfolioText">У портфоліо: школи адвокації, школи законотворця, локальні кампанії, стажування та політична освіта.</p>
               </article>
-              <article class="org-card">
+              <article class="org-card org-card-tint">
                 <span class="org-label" data-content="orgCards.teamLabel">Команда</span>
                 <h3 data-content="orgCards.teamTitle">Ядро організації поєднує експертизу в адвокації, громадянській освіті, фасилітації та policy design.</h3>
                 <p data-content="orgCards.teamText">Об'єднуємо досвід, щоб підтримувати молодіжні команди на шляху від ідеї до дії.</p>
@@ -216,21 +264,6 @@
               <h3 data-content="governance.card3Title">Люди за змінами</h3>
               <p data-content="governance.card3Text">Адвокація, освіта й робота з громадами. Поєднуємо ці компетенції у спільних проєктах.</p>
             </article>
-          </div>
-
-          <div class="partners-panel reveal">
-            <div class="service-panel-head">
-              <p class="eyebrow" data-content="governance.partnersEyebrow">Партнери та донори</p>
-              <h3 data-content="governance.partnersTitle">Разом можемо більше.</h3>
-            </div>
-
-            <div class="partners-grid reveal">
-              <div class="partner-logo"><img src="./assets/logo-partner-1.png" alt="Українська асоціація молодіжних рад" loading="lazy"></div>
-              <div class="partner-logo"><img src="./assets/logo-partner-2.png" alt="Пластовий вишкільний центр" loading="lazy"></div>
-              <div class="partner-logo"><img src="./assets/logo-partner-3.png" alt="Освітній центр Верховної Ради України" loading="lazy"></div>
-              <div class="partner-logo"><img src="./assets/logo-partner-4.png" alt="Українська асоціація студентів" loading="lazy"></div>
-              <div class="partner-logo"><img src="./assets/logo-partner-5.png" alt="ІСАР Єднання" loading="lazy"></div>
-            </div>
           </div>
         </div>
       </section>
@@ -288,72 +321,6 @@
                 <p data-content="formats.threeText">Менторський супровід для запуску кампанії, політики або локальної участі молоді.</p>
               </article>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section-tint" id="portfolio">
-        <div class="container">
-          <div class="section-heading reveal">
-            <p class="eyebrow" data-content="portfolio.eyebrow">Портфоліо та досвід</p>
-            <h2 class="section-title" data-content="portfolio.title">Від ідеї до реальних змін.</h2>
-          </div>
-
-          <div class="portfolio-grid">
-            <article class="portfolio-card reveal">
-              <img class="case-photo" src="./assets/case-advocacy.jpg" alt="Презентація карти стейкхолдерів на Школі адвокації в Бучі" loading="lazy">
-              <span class="card-badge">Кейс</span>
-              <h3 data-content="portfolio.case1Title">Школа адвокації</h3>
-              <p data-content="portfolio.case1Text">Програма для молоді в громадах, яка поєднує навчання, менторство і запуск локальних кампаній.</p>
-              <ul class="program-list">
-                <li data-content="portfolio.case1Item1">20 громад-учасниць</li>
-                <li data-content="portfolio.case1Item2">10 локальних кампаній</li>
-                <li data-content="portfolio.case1Item3">450+ випускників і учасників</li>
-              </ul>
-            </article>
-
-            <article class="portfolio-card reveal">
-              <img class="case-photo" src="./assets/case-lawmaker.jpg" alt="Учасники Школи законотворця 4.0 на лекції" loading="lazy">
-              <span class="card-badge">Кейс</span>
-              <h3 data-content="portfolio.case2Title">Школа законотворця</h3>
-              <p data-content="portfolio.case2Text">Формат для майбутніх державотворців, який знайомить із законодавчим процесом і політичною участю.</p>
-              <ul class="program-list">
-                <li data-content="portfolio.case2Item1">15 напрацьованих законодавчих ідей</li>
-                <li data-content="portfolio.case2Item2">7 зустрічей з парламентарями</li>
-                <li data-content="portfolio.case2Item3">85 випускників програми</li>
-              </ul>
-            </article>
-
-            <article class="portfolio-card reveal">
-              <img class="case-photo" src="./assets/case-strategy.jpg?v=2" alt="Командна стратсесія Покоління Ю" loading="lazy">
-              <span class="card-badge">Кейс</span>
-              <h3 data-content="portfolio.case3Title">U-Agent</h3>
-              <p data-content="portfolio.case3Text">Програма для внутрішнього посилення спільноти та підготовки тренерів, координаторів і локальних лідерів.</p>
-              <ul class="program-list">
-                <li data-content="portfolio.case3Item1">3 локальні осередки</li>
-                <li data-content="portfolio.case3Item2">21 учасник мережі</li>
-                <li data-content="portfolio.case3Item3">Менторська та освітня підтримка</li>
-              </ul>
-            </article>
-          </div>
-
-          <div class="testimonial-grid">
-            <article class="testimonial-card reveal">
-              <span class="feed-label" data-content="stories.story1Label">Кейс успіху</span>
-              <strong data-content="stories.story1Title">Ірпінь</strong>
-              <p data-content="stories.story1Text">Учасники просунули створення молодіжного простору як інструменту довготривалої участі молоді.</p>
-            </article>
-            <article class="testimonial-card reveal">
-              <span class="feed-label" data-content="stories.story2Label">Кейс успіху</span>
-              <strong data-content="stories.story2Title">Славутич</strong>
-              <p data-content="stories.story2Text">Локальна кампанія допомогла повернути пряме залізничне сполучення з Києвом як практичний policy-result.</p>
-            </article>
-            <article class="testimonial-card reveal">
-              <span class="feed-label" data-content="stories.story3Label">Спільнота</span>
-              <strong data-content="stories.story3Title">Ваша історія</strong>
-              <p data-content="stories.story3Text">Брали участь у наших програмах? Поділіться досвідом і розкажіть, що вдалося змінити.</p>
-              <a class="text-link" data-content="stories.story3Link" href="#feedback">Поділитися досвідом ↗</a>
-            </article>
           </div>
         </div>
       </section>
@@ -490,6 +457,25 @@
           </div>
         </div>
       </section>
+
+      <section class="section partners-section" id="partners">
+        <div class="container">
+          <div class="partners-panel reveal">
+            <div class="service-panel-head">
+              <p class="eyebrow" data-content="governance.partnersEyebrow">Партнери та донори</p>
+              <h3 data-content="governance.partnersTitle">Разом можемо більше.</h3>
+            </div>
+
+            <div class="partners-grid reveal">
+              <div class="partner-logo"><img src="./assets/logo-partner-1.png" alt="Українська асоціація молодіжних рад" loading="lazy"></div>
+              <div class="partner-logo"><img src="./assets/logo-partner-2.png" alt="Пластовий вишкільний центр" loading="lazy"></div>
+              <div class="partner-logo"><img src="./assets/logo-partner-3.png" alt="Освітній центр Верховної Ради України" loading="lazy"></div>
+              <div class="partner-logo"><img src="./assets/logo-partner-4.png" alt="Українська асоціація студентів" loading="lazy"></div>
+              <div class="partner-logo"><img src="./assets/logo-partner-5.png" alt="ІСАР Єднання" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -535,7 +521,7 @@
   <script src="./content.js?v=20261229e"></script>
   <script src="./quiz.js?v=20261229c"></script>
   <script src="./contact-form.js?v=20261229c"></script>
-  <script src="./script.js?v=20261230"></script>
+  <script src="./script.js?v=20261230g"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

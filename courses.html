@@ -17,22 +17,23 @@
   <meta property="og:url" content="https://www.generationu.space/courses.html">
   <meta property="og:image" content="https://www.generationu.space/assets/og-cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#113b80">
+  <meta name="theme-color" content="#042c60">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Rubik:wght@500;700;800;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   >
   <link rel="icon" type="image/svg+xml" href="./assets/favicon-yu.svg">
-  <link rel="stylesheet" href="./styles.css?v=20261230">
+  <link rel="stylesheet" href="./styles.css?v=20261230f">
+  <script>try{var t=localStorage.getItem('genu-theme');if(t==='light'||(!t&&matchMedia('(prefers-color-scheme:light)').matches))document.documentElement.dataset.theme='light';}catch(e){}</script>
 </head>
 <body data-content-page="courses">
   <div class="page-shell">
     <header class="site-header" id="top">
       <div class="container nav-wrap">
         <a class="brand" href="./index.html" aria-label="Покоління Ю — на головну">
-          <img class="brand-logo" src="./assets/logo-horizontal-blue.svg" alt="Покоління Ю">
+          <img class="brand-logo" data-brand-logo src="./assets/logo-horizontal-white.svg" alt="Покоління Ю">
         </a>
 
         <div class="header-actions">
@@ -44,6 +45,10 @@
             <a href="./index.html">На головну</a>
           </nav>
 
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Перемкнути тему (темна / світла)" title="Перемкнути тему">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
           <button class="quiz-launch" type="button" data-quiz-open aria-controls="quiz-flyout" aria-expanded="false">Квіз</button>
           <button class="nav-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="site-nav">
             <span></span>
@@ -183,7 +188,7 @@
   <script src="./content.js?v=20261229e"></script>
   <script src="./quiz.js?v=20261229c"></script>
   <script src="./contact-form.js?v=20261229c"></script>
-  <script src="./script.js?v=20261230"></script>
+  <script src="./script.js?v=20261230g"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

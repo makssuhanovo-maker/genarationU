@@ -55,6 +55,10 @@
     state.isOpen = isOpen;
     openButtons.forEach((button) => button.setAttribute("aria-expanded", String(isOpen)));
 
+    if (backdrop) {
+      backdrop.hidden = !isOpen;
+    }
+
     if (isOpen) {
       flyout.hidden = false;
 

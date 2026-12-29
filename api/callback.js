@@ -3,6 +3,7 @@ const ALLOWED_ORIGIN = "https://www.generationu.space";
 function renderResult(status, payload) {
   const content = JSON.stringify(payload);
   const message = `authorization:github:${status}:${content}`;
+  const isSuccess = status === "success" && payload && payload.token;
   return `<!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -10,22 +11,43 @@ function renderResult(status, payload) {
   <title>Авторизація GitHub</title>
 </head>
 <body>
+  <p>Завершуємо вхід в адмінку...</p>
   <script>
     (function () {
       var allowedOrigin = ${JSON.stringify(ALLOWED_ORIGIN)};
       var message = ${JSON.stringify(message)};
+      var isSuccess = ${JSON.stringify(Boolean(isSuccess))};
+      var token = ${JSON.stringify(isSuccess ? payload.token : null)};
+      var errorText = ${JSON.stringify(!isSuccess && payload && payload.error ? payload.error : "")};
+
       function receiveMessage(event) {
         if (event.origin !== allowedOrigin) return;
         window.opener.postMessage(message, allowedOrigin);
         window.removeEventListener("message", receiveMessage, false);
         window.close();
       }
-      if (!window.opener) {
-        document.body.textContent = "Готово. Закрийте це вікно та поверніться до /admin.";
+
+      if (window.opener) {
+        window.addEventListener("message", receiveMessage, false);
+        window.opener.postMessage("authorizing:github", allowedOrigin);
         return;
       }
-      window.addEventListener("message", receiveMessage, false);
-      window.opener.postMessage("authorizing:github", allowedOrigin);
+
+      if (isSuccess && token) {
+        try {
+          var user = JSON.stringify({
+            token: token,
+            backendName: "github",
+            useOpenAuthoring: false
+          });
+          localStorage.setItem("decap-cms-user", user);
+          localStorage.setItem("netlify-cms-user", user);
+        } catch (err) {}
+        window.location.replace(allowedOrigin + "/admin/");
+        return;
+      }
+
+      document.body.textContent = "Помилка входу: " + (errorText || "не вдалося завершити авторизацію GitHub.");
     })();
   </script>
 </body>

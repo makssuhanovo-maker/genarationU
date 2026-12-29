@@ -1,3 +1,5 @@
+const ALLOWED_ORIGIN = "https://www.generationu.space";
+
 function renderResult(status, payload) {
   const content = JSON.stringify(payload);
   const message = `authorization:github:${status}:${content}`;
@@ -10,9 +12,11 @@ function renderResult(status, payload) {
 <body>
   <script>
     (function () {
+      var allowedOrigin = ${JSON.stringify(ALLOWED_ORIGIN)};
       var message = ${JSON.stringify(message)};
       function receiveMessage(event) {
-        window.opener.postMessage(message, event.origin);
+        if (event.origin !== allowedOrigin) return;
+        window.opener.postMessage(message, allowedOrigin);
         window.removeEventListener("message", receiveMessage, false);
         window.close();
       }
@@ -21,7 +25,7 @@ function renderResult(status, payload) {
         return;
       }
       window.addEventListener("message", receiveMessage, false);
-      window.opener.postMessage("authorizing:github", "*");
+      window.opener.postMessage("authorizing:github", allowedOrigin);
     })();
   </script>
 </body>
@@ -33,6 +37,7 @@ module.exports = async (req, res) => {
   const clientSecret = process.env.OAUTH_GITHUB_CLIENT_SECRET;
 
   res.setHeader("Content-Type", "text/html; charset=utf-8");
+  res.setHeader("Cache-Control", "no-store");
 
   if (!clientId || !clientSecret) {
     res.statusCode = 500;
@@ -40,26 +45,30 @@ module.exports = async (req, res) => {
     return;
   }
 
-  const url = new URL(req.url, "https://www.generationu.space");
+  const url = new URL(req.url, ALLOWED_ORIGIN);
   const code = url.searchParams.get("code");
   const state = url.searchParams.get("state");
 
-  if (!code) {
+  if (!code || !state) {
     res.statusCode = 400;
-    res.end(renderResult("error", { error: "Missing authorization code from GitHub." }));
+    res.end(renderResult("error", { error: "Missing authorization code or state from GitHub." }));
     return;
   }
 
   const cookies = Object.fromEntries(
     (req.headers.cookie || "")
       .split(";")
-      .map((part) => part.trim().split("="))
-      .filter(([k]) => k)
+      .map((part) => {
+        const idx = part.indexOf("=");
+        if (idx === -1) return [];
+        return [part.slice(0, idx).trim(), part.slice(idx + 1).trim()];
+      })
+      .filter((entry) => entry.length === 2 && entry[0])
   );
 
-  if (cookies.decap_oauth_state && state && cookies.decap_oauth_state !== state) {
+  if (!cookies.decap_oauth_state || cookies.decap_oauth_state !== state) {
     res.statusCode = 403;
-    res.end(renderResult("error", { error: "Invalid OAuth state." }));
+    res.end(renderResult("error", { error: "Invalid or missing OAuth state." }));
     return;
   }
 
@@ -73,7 +82,8 @@ module.exports = async (req, res) => {
       body: JSON.stringify({
         client_id: clientId,
         client_secret: clientSecret,
-        code
+        code,
+        redirect_uri: `${ALLOWED_ORIGIN}/api/callback`
       })
     });
 

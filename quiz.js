@@ -22,6 +22,15 @@
     lastTrigger: null
   };
 
+  const escapeHtml = (value) =>
+    String(value ?? "").replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char]));
+
   const shuffle = (items) => {
     const copy = [...items];
 
@@ -161,9 +170,9 @@
     quizRoot.innerHTML = `
       <div class="quiz-panel quiz-result">
         <span class="quiz-result-mark">Фініш</span>
-        <span class="quiz-result-rank">${tier.title}</span>
+        <span class="quiz-result-rank">${escapeHtml(tier.title)}</span>
         <strong>Ви дали правильних відповідей: ${state.score} з ${state.questions.length}</strong>
-        <p>${tier.note}</p>
+        <p>${escapeHtml(tier.note)}</p>
         <div class="quiz-result-learning">
           <strong>Хочете посилити результат?</strong>
           <p>Долучайтеся до навчання від Покоління Ю та переходьте до наших освітніх курсів.</p>
@@ -244,13 +253,13 @@
 
     quizRoot.innerHTML = `
       <div class="quiz-panel">
-        <h3 class="quiz-question">${currentQuestion.question}</h3>
+        <h3 class="quiz-question">${escapeHtml(currentQuestion.question)}</h3>
         <div class="quiz-options">
           ${currentQuestion.options
             .map(
               (option, index) => `
                 <button class="quiz-option" type="button" data-option-index="${index}">
-                  ${option.text}
+                  ${escapeHtml(option.text)}
                 </button>
               `
             )

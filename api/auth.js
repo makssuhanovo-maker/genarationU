@@ -1,5 +1,7 @@
 const crypto = require("crypto");
 
+const REDIRECT_URI = "https://www.generationu.space/api/callback";
+
 module.exports = (req, res) => {
   const clientId = process.env.OAUTH_GITHUB_CLIENT_ID;
   if (!clientId) {
@@ -9,19 +11,16 @@ module.exports = (req, res) => {
     return;
   }
 
-  const host = req.headers["x-forwarded-host"] || req.headers.host || "www.generationu.space";
-  const proto = req.headers["x-forwarded-proto"] || "https";
-  const redirectUri = `${proto}://${host}/api/callback`;
-  const state = crypto.randomBytes(16).toString("hex");
-
+  const state = crypto.randomBytes(24).toString("hex");
   const params = new URLSearchParams({
     client_id: clientId,
-    redirect_uri: redirectUri,
+    redirect_uri: REDIRECT_URI,
     scope: "repo,user",
     state
   });
 
   res.statusCode = 302;
+  res.setHeader("Cache-Control", "no-store");
   res.setHeader("Set-Cookie", `decap_oauth_state=${state}; HttpOnly; Secure; SameSite=Lax; Path=/api/callback; Max-Age=600`);
   res.setHeader("Location", `https://github.com/login/oauth/authorize?${params.toString()}`);
   res.end();

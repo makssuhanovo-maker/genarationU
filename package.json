@@ -7,11 +7,8 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node --check server.js && node --check api/_lib/auth.js && node --check api/admin-session.js && node --check api/admin-login.js && node --check api/admin-logout.js && node --check api/admin-content.js && node --check api/admin-save.js",
+    "build": "node --check api/_lib/auth.js && node --check api/admin-session.js && node --check api/admin-login.js && node --check api/admin-logout.js && node --check api/admin-content.js && node --check api/admin-save.js",
     "lint": "node --check server.js && node --check api/_lib/auth.js && node --check api/admin-session.js && node --check api/admin-login.js && node --check api/admin-logout.js && node --check api/admin-content.js && node --check api/admin-save.js"
-  },
-  "engines": {
-    "node": ">=20"
   },
   "dependencies": {
     "express": "^4.21.2"

@@ -35,10 +35,26 @@ function sendJson(res, statusCode, payload) {
   res.end(JSON.stringify(payload));
 }
 
+function isHttpsRequest(req) {
+  if (!req) return true;
+  const proto = String(req.headers["x-forwarded-proto"] || "").split(",")[0].trim().toLowerCase();
+  if (proto) return proto === "https";
+  return Boolean(req.secure || (req.socket && req.socket.encrypted));
+}
+
 function checkOrigin(req) {
   const origin = req.headers.origin;
   if (!origin) return true; // same-origin navigation or non-browser client
-  return origin === ALLOWED_ORIGIN;
+  if (origin === ALLOWED_ORIGIN) return true;
+  try {
+    const originHost = new URL(origin).host;
+    const reqHost = String(req.headers["x-forwarded-host"] || req.headers.host || "")
+      .split(",")[0]
+      .trim();
+    return Boolean(reqHost && originHost === reqHost);
+  } catch {
+    return false;
+  }
 }
 
 function safeEqualString(a, b) {
@@ -86,17 +102,19 @@ function readSession(req) {
   }
 }
 
-function setSessionCookie(res, token) {
+function setSessionCookie(res, token, req) {
+  const secureAttr = isHttpsRequest(req) ? " Secure;" : "";
   res.setHeader(
     "Set-Cookie",
-    `${COOKIE_NAME}=${token}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=${SESSION_TTL_SEC}`
+    `${COOKIE_NAME}=${token}; HttpOnly;${secureAttr} SameSite=Strict; Path=/; Max-Age=${SESSION_TTL_SEC}`
   );
 }
 
-function clearSessionCookie(res) {
+function clearSessionCookie(res, req) {
+  const secureAttr = isHttpsRequest(req) ? " Secure;" : "";
   res.setHeader(
     "Set-Cookie",
-    `${COOKIE_NAME}=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0`
+    `${COOKIE_NAME}=; HttpOnly;${secureAttr} SameSite=Strict; Path=/; Max-Age=0`
   );
 }
 

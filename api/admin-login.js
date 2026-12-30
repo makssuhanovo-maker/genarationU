@@ -81,6 +81,6 @@ module.exports = async (req, res) => {
 
   attempts.delete(ip);
   const token = signSession(adminUser);
-  setSessionCookie(res, token);
+  setSessionCookie(res, token, req);
   return sendJson(res, 200, { ok: true, user: adminUser });
 };

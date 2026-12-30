@@ -101,6 +101,9 @@ const sections = navLinks.map(link => {
   return href?.startsWith('#') ? document.getElementById(href.slice(1)) : null;
 }).filter(Boolean);
 
+const heroCanvas = document.querySelector('.hero-canvas');
+const heroImg = document.querySelector('.hero-canvas-img');
+
 let scheduled = false;
 function updateNavigation() {
   scheduled = false;
@@ -108,6 +111,14 @@ function updateNavigation() {
   const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
   progressBar.style.transform = `scaleX(${ratio})`;
   header?.classList.toggle('is-scrolled', window.scrollY > 12);
+
+  if (heroCanvas && heroImg && !reducedMotion && window.innerWidth > 760) {
+    const heroHeight = heroCanvas.offsetHeight || 600;
+    if (window.scrollY <= heroHeight + 100) {
+      const offset = Math.min(heroHeight * 0.14, window.scrollY * 0.18);
+      heroImg.style.setProperty('--hero-parallax', `${offset.toFixed(1)}px`);
+    }
+  }
 
   const marker = (header?.getBoundingClientRect().height || 80) + 100;
   let active = null;
@@ -196,4 +207,15 @@ if (projectsRail) {
   projectsRail.addEventListener('scroll', syncRailButtons, { passive: true });
   window.addEventListener('resize', syncRailButtons);
   syncRailButtons();
+}
+
+// Subtle cobalt cursor sheen on deep-navy service cards
+if (!reducedMotion) {
+  document.querySelectorAll('.service-offer-card').forEach(card => {
+    card.addEventListener('pointermove', event => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+    }, { passive: true });
+  });
 }

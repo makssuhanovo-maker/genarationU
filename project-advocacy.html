@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261230f">
+  <link rel="stylesheet" href="./styles.css?v=20261230blue">
   <script>try{var t=localStorage.getItem('genu-theme');if(t==='light'||(!t&&matchMedia('(prefers-color-scheme:light)').matches))document.documentElement.dataset.theme='light';}catch(e){}</script>
 </head>
 <body>
@@ -36,11 +36,13 @@
             <a href="./reports.html">Звіти</a>
             <a href="./index.html#feedback">Зворотний зв'язок</a>
           </nav>
-          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Перемкнути тему (темна / світла)" title="Перемкнути тему">
-            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/></svg>
-            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          </button>
-          <button class="nav-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+          <div class="header-controls">
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Перемкнути тему (темна / світла)" title="Перемкнути тему">
+              <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/></svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <button class="nav-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+          </div>
         </div>
       </div>
     </header>
@@ -53,7 +55,7 @@
             <div class="reveal">
               <span class="subpage-kicker">Проєкт 01</span>
               <h1 class="section-title">Школа адвокації</h1>
-              <p style="margin-top:20px;color:var(--muted);max-width:52ch;">Комплексна програма для молоді в громадах, яка поєднує практичне навчання, менторський супровід команд і реальний запуск локальних адвокаційних кампаній.</p>
+              <p class="project-hero-lead">Комплексна програма для молоді в громадах, яка поєднує практичне навчання, менторський супровід команд і реальний запуск локальних адвокаційних кампаній.</p>
               <div class="subpage-actions">
                 <a class="button button-primary" href="mailto:ugeneration2023@gmail.com?subject=Запит%20щодо%20Школи%20адвокації">Запросити програму</a>
                 <a class="button button-secondary" href="./courses.html">Освітні курси</a>
@@ -70,7 +72,7 @@
         </div>
       </section>
 
-      <section class="section section-tint">
+      <section class="section band-sky">
         <div class="container">
           <div class="section-heading reveal">
             <p class="eyebrow">Як працює програма</p>
@@ -108,7 +110,6 @@
     </footer>
   </div>
   <script src="./contact-form.js?v=20261229c"></script>
-  <script src="./script.js?v=20261230g"></script>
-  <script defer src="/_vercel/insights/script.js"></script>
+  <script src="./script.js?v=20261230blue"></script>
 </body>
 </html>

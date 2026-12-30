@@ -7,6 +7,6 @@ module.exports = (req, res) => {
   if (!checkOrigin(req)) {
     return sendJson(res, 403, { error: "Forbidden origin" });
   }
-  clearSessionCookie(res);
+  clearSessionCookie(res, req);
   return sendJson(res, 200, { ok: true });
 };

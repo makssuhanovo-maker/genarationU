@@ -25,7 +25,7 @@
     rel="stylesheet"
   >
   <link rel="icon" type="image/svg+xml" href="./assets/favicon-yu.svg">
-  <link rel="stylesheet" href="./styles.css?v=20261230f">
+  <link rel="stylesheet" href="./styles.css?v=20261230blue">
   <script>try{var t=localStorage.getItem('genu-theme');if(t==='light'||(!t&&matchMedia('(prefers-color-scheme:light)').matches))document.documentElement.dataset.theme='light';}catch(e){}</script>
 </head>
 <body data-content-page="courses">
@@ -45,15 +45,17 @@
             <a href="./index.html">На головну</a>
           </nav>
 
-          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Перемкнути тему (темна / світла)" title="Перемкнути тему">
-            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/></svg>
-            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          </button>
-          <button class="quiz-launch" type="button" data-quiz-open aria-controls="quiz-flyout" aria-expanded="false">Квіз</button>
-          <button class="nav-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="site-nav">
-            <span></span>
-            <span></span>
-          </button>
+          <div class="header-controls">
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Перемкнути тему (темна / світла)" title="Перемкнути тему">
+              <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/></svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <button class="quiz-launch" type="button" data-quiz-open aria-controls="quiz-flyout" aria-expanded="false">Квіз</button>
+            <button class="nav-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="site-nav">
+              <span></span>
+              <span></span>
+            </button>
+          </div>
         </div>
       </div>
     </header>
@@ -73,7 +75,7 @@
         </div>
       </section>
 
-      <section class="section" id="courses-catalog">
+      <section class="section band-light" id="courses-catalog">
         <div class="container">
           <div class="section-heading reveal">
             <p class="eyebrow" data-content="catalog.eyebrow">Каталог курсів</p>
@@ -120,7 +122,7 @@
         </div>
       </section>
 
-      <section class="section section-tint" id="courses-certification">
+      <section class="section band-sky" id="courses-certification">
         <div class="container">
           <div class="section-heading reveal">
             <p class="eyebrow" data-content="certification.eyebrow">Тестування і сертифікати</p>
@@ -188,7 +190,6 @@
   <script src="./content.js?v=20261229e"></script>
   <script src="./quiz.js?v=20261229c"></script>
   <script src="./contact-form.js?v=20261229c"></script>
-  <script src="./script.js?v=20261230g"></script>
-  <script defer src="/_vercel/insights/script.js"></script>
+  <script src="./script.js?v=20261230blue"></script>
 </body>
 </html>
